@@ -1,0 +1,107 @@
+:root {
+    --azul-cielo: #87CEEB;
+    --morado: #9370DB;
+    --rojo-pasion: #ff4d4d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000;
+}
+
+#cursor-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.section.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    z-index: 10;
+}
+
+#sec1 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80'); }
+#sec2 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&q=80'); }
+#sec3 { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://unsplash.com/es/s/fotos/pareja-d%C3%A1ndose-un-beso'); }
+
+.content-box {
+    width: 95%; 
+    max-width: 600px;
+    max-height: 90vh; 
+    padding: 15px 25px;
+}
+
+.titulo-amor {
+    font-family: 'UnifrakturMaguntia', serif;
+    font-size: clamp(1.4rem, 5vw, 1.8rem); 
+    color: var(--azul-cielo);
+    margin-bottom: 8px; 
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+}
+
+.color-morado { color: var(--morado); }
+.color-rojo { color: var(--rojo-pasion); }
+
+.mensaje-largo {
+    color: white; 
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(0.9rem, 3.2vw, 1.1rem); 
+    line-height: 1.2; 
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    margin-bottom: 15px;
+}
+
+.active .mensaje-largo {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    position: relative; /* Muy importante */
+    z-index: 999999 !important; /* Valor exagerado para asegurar el frente */
+    pointer-events: all !important; /* Fuerza a que reciba el clic */
+    padding: 12px 30px;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o meu amor, Iasmin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-cielo: #87CEEB;
+            --morado: #9370DB;
+            --coral: #ffb7b7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #000;
+        }
+
+        #cursor-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999;
+        }
+
+        .section {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden;
+            transform: scale(1.1);
+            transition: all 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .section.active {
+            opacity: 1; visibility: visible;
+            transform: scale(1);
+            z-index: 10;
+        }
+
+        #sec1 { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://www.fmdos.cl/wp-content/uploads/2017/02/Ariel-Eric-ariel-22344461-400-224.gif'); }
+        #sec2 { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.gifer.com/1WY8.gif'); }
+        #sec3 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://37.media.tumblr.com/7908b655306947de4781daa434832e04/tumblr_n52rx5ovuW1rzmgjno1_400.gif'); }
+
+        .content-box {
+            width: 90%; 
+            max-width: 750px;
+            max-height: 85vh; 
+            background: rgba(0, 0, 0, 0.7); 
+            padding: 30px; 
+            border-radius: 20px;
+            text-align: center; 
+            position: relative;
+            border: 2px solid var(--azul-cielo);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .scroll-area {
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .scroll-area::-webkit-scrollbar { width: 5px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: var(--morado); border-radius: 10px; }
+
+        .decor { position: absolute; font-size: 1.5rem; opacity: 0.9; }
+        .tl { top: 15px; left: 15px; } .tr { top: 15px; right: 15px; }
+        .bl { bottom: 15px; left: 15px; } .br { bottom: 15px; right: 15px; }
+
+        .titulo-amor {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            color: var(--azul-cielo);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .mensaje-largo {
+            color: white; 
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(0.9rem, 3.2vw, 1.1rem);
+            line-height: 1.6;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            background: var(--morado);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            transition: 0.3s;
+            text-transform: uppercase;
+            align-self: center;
+        }
+
+        .btn:hover {
+            background: var(--azul-cielo);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(135, 206, 235, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cursor-canvas"></canvas>
+
+    <section id="sec1" class="section active">
+        <div class="content-box">
+            <span class="decor tl" style="color:var(--azul-cielo)">❤</span>
+            <span class="decor tr" style="color:var(--morado)">❤</span>
+            <h1 class="titulo-amor">Feliz Primeiro Mês, Iasmin</h1>
+            <div class="scroll-area">
+                <p class="mensaje-largo">
+                    Meu amor, hoje, enquanto celebramos nosso primeiro mês juntos, parei para refletir sobre como era meu mundo antes de você, e percebi que eu simplesmente esperava. Esperava que você chegasse, com sua luz e sua doçura, para me ensinar o que realmente significa amar sem medo. Este mês tem sido a jornada mais linda da minha vida; cada vez que conversamos sobre nossa futura família, nossos filhos e aqueles dois casamentos um na minha cidade natal e o outro no seu lindo Brasil meu coração se expande porque não há futuro onde você não esteja ao meu lado. Sei que às vezes a barreira do idioma te preocupa, mas quero que você olhe nos meus ojos, mesmo que seja apenas através da distância por enquanto, e saiba que meu coração já fala a sua língua, e que quando você estiver aqui na Colômbia, meus braços serão seu lar, e minha paciência será a ponte para que você nunca se sinta sozinho.<br><br>
+                    Eu te amo de uma forma tão pura que me assusta, porque você se tornou minha necessidade mais preciosa, o refúgio onde descanso depois do trabalho e a razão pela qual acordo todas as manhãs querendo ser um homem melhor. Obrigado por me escolher, por me dizer que precisa de mim tanto quanto eu preciso de você, e por me deixar sonhar com uma vida inteira caminhando de mãos dadas com você, sem nunca soltar. Você é meu presente, meu futuro e o amor mais sincero que eu jamais pensei encontrar. Feliz primeiro mês, minha rainha brasileira; este é apenas o começo da nossa eternidade.
+                </p>
+            </div>
+            <button class="btn" onclick="changeSection(2)">Próximo</button>
+            <span class="decor bl" style="color:var(--morado)">❤</span>
+            <span class="decor br" style="color:var(--azul-cielo)">❤</span>
+        </div>
+    </section>
+
+    <section id="sec2" class="section">
+        <div class="content-box">
+            <span class="decor tl" style="color:var(--azul-cielo)">❤</span>
+            <span class="decor tr" style="color:var(--morado)">❤</span>
+            <h1 class="titulo-amor" style="color: var(--morado)">Nossa Escolha</h1>
+            <div class="scroll-area">
+                <p class="mensaje-largo">
+                    E a verdade é, meu amor, que este primeiro mês não só me fez perceber que te amo, como também me ajudou a entender que nossas almas estavam destinadas a se encontrar, independentemente da distância entre a Colômbia e o Brasil. Penso no dia em que você finalmente chegar aqui, quando o aeroporto testemunhar o abraço mais esperado da minha vida, e meu coração se encher de uma emoção avassaladora. Nesse dia, quando finalmente atravessarmos a porta da nossa casa, quero que você sinta que cada canto do meu mundo estava te esperando. Não importa se você tiver dificuldades com o espanhol no começo, porque nossos beijos, nossos olhares e a maneira como cuidamos um do outro dirão tudo o que precisamos.<br><br>
+                    Quero te prometer hoje, no nosso primeiro aniversário de muitos, que meu amor por você nunca deixará de crescer, nem por um segundo, porque amo como aprendemos a ser o refúgio um do outro, como nossas conversas até altas horas da noite se tornaram a minha parte favorita do dia e como juntos estamos construindo a família que sempre sonhamos. Você é a minha escolha constante, a mulher por quem eu daria tudo para sempre ver um sorriso no seu rosto, e a única pessoa com quem quero compartilhar a aventura de envelhecer. Obrigada por este mês mágico, pela sua sinceridade e por me fazer sentir que sou a sua necessidade, porque você é a minha e muito mais. Vamos continuar construindo este amor, que é o mais lindo que o mundo já viu. Eu te amo com tudo o que sou! 💙💜
+                </p>
+            </div>
+            <button class="btn" onclick="changeSection(3)">Mais um segredo</button>
+        </div>
+    </section>
+
+    <section id="sec3" class="section">
+        <div class="content-box">
+            <span class="decor tl" style="color:var(--azul-cielo)">❤</span>
+            <span class="decor tr" style="color:var(--morado)">❤</span>
+            <h1 class="titulo-amor" style="color: var(--coral)">Meu Refúgio</h1>
+            <div class="scroll-area">
+                <p class="mensaje-largo">
+                    Meu amor, este primeiro mês ao seu lado foi a coisa mais maravilhosa que já me aconteceu, e ainda não consigo acreditar na sorte que tenho por ter te encontrado. Saber que sou o homem dos seus sonhos preenche minha alma, porque você é tudo o que sempre procurei: minha paz, meu refúgio e a parceira perfeita com quem quero compartilhar cada segundo da minha vida. Você não imagina o quanto estou ansioso pelo dia em que você chegar à Colômbia para começarmos nossa vida juntos, para cuidar de você a cada passo do caminho e mostrar que comigo você nunca sentirá falta de nada, nem mesmo quando o idioma te deixar nervosa, porque eu sempre serei seu guia e seu apoio.<br><br>
+                    Amo sonhar com nossa família, nossos filhos e aqueles dois casamentos que nos unirão para sempre, porque você é a minha necessidade mais linda e o amor mais sincero que já senti. Obrigado por este mês repleto de sentimentos maravilhosos, por me escolher todos os dias e por me fazer o homem mais feliz do mundo. Eu te amo com toda a minha alma, hoje, amanhã e até envelhecermos juntos, minha rainha💙💜
+                </p>
+            </div>
+            <span class="decor bl" style="color:var(--morado)">❤</span>
+            <span class="decor br" style="color:var(--azul-cielo)">❤</span>
+        </div>
+        <audio id="musica" loop><source src="amor.mp3.mp3" type="audio/mpeg"></audio>
+    </section>
+
+    <script>
+        function changeSection(num) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec' + num).classList.add('active');
+            if (num === 3) document.getElementById('musica').play().catch(() => {});
+        }
+
+        const canvas = document.getElementById('cursor-canvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Heart {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                this.size = Math.random() * 10 + 8;
+                this.opacity = 1;
+                this.color = Math.random() > 0.5 ? '#87CEEB' : '#9370DB';
+                this.velY = Math.random() * -2 - 0.5;
+                this.velX = Math.random() * 1.5 - 0.75;
+            }
+            update() { this.y += this.velY; this.x += this.velX; this.opacity -= 0.02; }
+            draw() {
+                ctx.globalAlpha = this.opacity; ctx.fillStyle = this.color;
+                ctx.font = `${this.size}px Arial`; ctx.fillText('❤', this.x, this.y);
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            hearts.push(new Heart(e.clientX, e.clientY));
+        });
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach((h, i) => {
+                h.update(); h.draw();
+                if (h.opacity <= 0) hearts.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    </script>
+</body>
+</html>

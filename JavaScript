@@ -1,0 +1,79 @@
+let currentSection = 1;
+const canvas = document.getElementById('cursor-canvas');
+const ctx = canvas.getContext('2d');
+let hearts = [];
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Heart {
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 12 + 10;
+        this.speedX = Math.random() * 3 - 1.5;
+        this.speedY = Math.random() * -2 - 1;
+        this.opacity = 1;
+        this.color = color;
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.opacity -= 0.015;
+    }
+    draw() {
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.font = `${this.size}px Arial`;
+        ctx.fillText('❤', this.x, this.y);
+    }
+}
+
+function getHeartColor() {
+    if (currentSection === 1) return '#87CEEB';
+    if (currentSection === 2) return '#9370DB';
+    return Math.random() > 0.5 ? '#87CEEB' : '#9370DB';
+}
+
+window.addEventListener('mousemove', (e) => {
+    for(let i = 0; i < 2; i++) { 
+        hearts.push(new Heart(e.clientX, e.clientY, getHeartColor()));
+    }
+});
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < hearts.length; i++) {
+        hearts[i].update();
+        hearts[i].draw();
+        if (hearts[i].opacity <= 0) {
+            hearts.splice(i, 1);
+            i--;
+        }
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+function changeSection(num) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(s => s.classList.remove('active'));
+
+    const nextSection = document.getElementById(`sec${num}`);
+    if (nextSection) {
+        nextSection.classList.add('active');
+        currentSection = num;
+    }
+
+    if (num === 3) {
+        const audio = document.getElementById('musica');
+        if (audio) {
+            audio.play().catch(() => {});
+        }
+    }
+}
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
